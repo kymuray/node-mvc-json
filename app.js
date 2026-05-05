@@ -12,9 +12,14 @@ app.use(express.urlencoded({ extended: true }));
 
 // ROTAS
 const categoriaRoutes = require("./routes/categoriaRoutes");
-app.use("/categorias", categoriaRoutes);
+const fornecedorRoutes = require("./routes/fornecedorRoutes");
+const clienteRoutes = require("./routes/clienteRoutes");
 
-// 🔥 INDEX PRINCIPAL
+app.use("/categorias", categoriaRoutes);
+app.use("/fornecedores", fornecedorRoutes);
+app.use("/clientes", clienteRoutes);
+
+// INDEX
 app.get("/", (req, res) => {
   res.render("index", {
     titulo: "Página Inicial",
