@@ -4,5 +4,7 @@ const controller = require("../controllers/categoriaController");
 
 router.get("/", controller.index);
 router.post("/salvar", controller.salvar);
+router.get("/editar/:id", controller.formEditar);
+router.post("/editar/:id", controller.editar);
 
 module.exports = router;

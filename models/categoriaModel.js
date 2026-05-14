@@ -30,7 +30,22 @@ function salvar(categoria) {
   salvarDados(categorias);
 }
 
+function buscarPorId(id) {
+  let categorias = lerDados();
+  return categorias.find(c => c.id === id)
+}
+
+function editar(id, novaCategoria) {
+    let categorias = lerDados();
+    let index = categorias.findIndex(c => c.id === id);
+    cateorias[index].nome = novaCategoria.nome;
+    salvarDados(categorias);
+}
+
+
 module.exports = {
   listar,
-  salvar
+  salvar,
+  buscarPorId,
+  editar
 };
