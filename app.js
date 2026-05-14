@@ -33,21 +33,6 @@ app.set("views", path.join(__dirname, "views"));
 // FORM
 app.use(express.urlencoded({ extended: true }));
 
-// ROTAS
-const categoriaRoutes = require("./routes/categoriaRoutes");
-const fornecedorRoutes = require("./routes/fornecedorRoutes");
-const clienteRoutes = require("./routes/clienteRoutes");
-
-app.use("/categorias", categoriaRoutes);
-app.use("/fornecedores", fornecedorRoutes);
-app.use("/clientes", clienteRoutes);
-
-// INDEX
-app.get("/", (req, res) => {
-  res.render("index", {
-    titulo: "Página Inicial",
-  });
-});
 
 // 🚨 PORTA DINÂMICA (OBRIGATÓRIO PRO RENDER)
 const PORT = process.env.PORT || 3000;
