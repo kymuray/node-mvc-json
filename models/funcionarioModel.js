@@ -29,7 +29,7 @@ function salvar(funcionario) {
 
 function buscarPorId(id) {
   let funcionarios = lerDados();
-  // Convertendo o id recebido da rota para Número para funcionar com o ===
+  
   return funcionarios.find(f => f.id === Number(id));
 }
 
@@ -39,8 +39,8 @@ function editar(id, novoFuncionario) {
   
   if (index !== -1) {
     funcionarios[index].nome = novoFuncionario.nome;
-    funcionarios[index].email = novoFuncionario.email; // Corrigido
-    funcionarios[index].cargo = novoFuncionario.cargo; // Corrigido
+    funcionarios[index].email = novoFuncionario.email;
+    funcionarios[index].cargo = novoFuncionario.cargo; 
     salvarDados(funcionarios);
   }
 }

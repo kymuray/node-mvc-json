@@ -2,21 +2,22 @@ const model = require("../models/fornecedorModel");
 
 exports.index = (req, res) => {
   const fornecedores = model.listar();
-  res.render("fornecedores/index", { fornecedores });
+  res.render("fornecedores/index", { 
+    fornecedores,
+    fornecedorEditar: null 
+  });
 };
 
 exports.salvar = (req, res) => {
   model.salvar({
     nome: req.body.nome,
     cnpj: req.body.cnpj
-    //email: req.body. email
   });
   res.redirect("/fornecedores");
 };
 
 exports.formEditar = (req, res) => {
     const fornecedores = model.listar();
-
     const fornecedorEditar = model.buscarPorId(req.params.id);
 
     res.render("fornecedores/index", {
@@ -26,9 +27,9 @@ exports.formEditar = (req, res) => {
 };
 
 exports.editar = (req, res) => {
-
     model.editar(req.params.id, {
-        nome: req.body.nome.toUpperCase()
+        nome: req.body.nome.toUpperCase(),
+        cnpj: req.body.cnpj 
     });
 
     res.redirect("/fornecedores");
