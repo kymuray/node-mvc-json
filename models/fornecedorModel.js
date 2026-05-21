@@ -30,7 +30,29 @@ function salvar(fornecedor) {
   salvarDados(fornecedores);
 }
 
+function buscarPorId(id) {
+  let fornecedores = lerDados();
+  return fornecedores.find(f => f.id === id)
+}
+
+function editar(id, novoFornecedor) {
+    let fornecedores = lerDados();
+    let index = fornecedores.findIndex(f => f.id === id);
+    fornecedores[index].nome = novoFornecedor.nome;
+    salvarDados(fornecedores);
+}
+
+/*function excluir(id)*/
+function excluir(id) {
+  const fornecedores = lerDados();
+  const novaLista = fornecedores.filter(f => f.id != id);
+  salvarDados(novaLista);
+}
+
 module.exports = {
   listar,
-  salvar
+  salvar,
+  buscarPorId,
+  editar,
+  excluir
 };

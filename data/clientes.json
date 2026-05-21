@@ -18,15 +18,5 @@
     "id": 5,
     "nome": "Cliente D",
     "email": "cliente4@example.com"
-  },
-  {
-    "id": 6,
-    "nome": "Cliente E",
-    "email": "cliente5@example.com"
-  },
-  {
-    "id": 7,
-    "nome": "testee",
-    "email": "kymuray@gmail.com"
   }
 ]

@@ -30,7 +30,32 @@ function salvar(cliente) {
   salvarDados(clientes);
 }
 
+function buscarPorId(id) {
+  let clientes = lerDados();
+  return clientes.find(c => c.id === id)
+}
+
+function editar(id, novoCliente) {
+    let clientes = lerDados();
+    let index = clientes.findIndex(c => c.id === id);
+    clientes[index].nome = novoCliente.nome;
+    clientes[index].email = novoCliente.email;
+    salvarDados(clientes);
+}
+
+/*function excluir(id)*/
+function excluir(id) {
+  const clientes = lerDados();
+  const novaLista = clientes
+  .filter(c => c.id != id);
+  salvarDados(novaLista);
+}
+
 module.exports = {
   listar,
-  salvar
+  salvar,
+  buscarPorId,
+  editar,
+  excluir
 };
+

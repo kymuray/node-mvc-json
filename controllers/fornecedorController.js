@@ -13,3 +13,28 @@ exports.salvar = (req, res) => {
   });
   res.redirect("/fornecedores");
 };
+
+exports.formEditar = (req, res) => {
+    const fornecedores = model.listar();
+
+    const fornecedorEditar = model.buscarPorId(req.params.id);
+
+    res.render("fornecedores/index", {
+        fornecedores,
+        fornecedorEditar
+    });
+};
+
+exports.editar = (req, res) => {
+
+    model.editar(req.params.id, {
+        nome: req.body.nome.toUpperCase()
+    });
+
+    res.redirect("/fornecedores");
+};
+
+exports.excluir = (req, res) => {
+    model.excluir(req.params.id);
+    res.redirect('/fornecedores');
+};

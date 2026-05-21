@@ -59,11 +59,18 @@
                             <td><%= forn.nome %></td>
                             <td><%= forn.cnpj %></td>
                             <td>
-                                <a href="#" class="btn btn-warning btn-sm">Editar</a>
-                                <a href="#" class="btn btn-danger btn-sm"
-                                   onclick="return confirm('Deseja excluir este fornecedor?')">
-                                   Excluir
+
+                                <a href="/fornecedores/editar/<%= forn.id %>"
+                                    class="btn btn-warning btn-sm">
+                                    Editar
                                 </a>
+
+                                <a href="/fornecedores/excluir/<%= forn.id %>"
+                                    class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Deseja excluir este fornecedor?')">
+                                    Excluir
+                                </a>
+
                             </td>
                         </tr>
                     <% }) %>
@@ -81,11 +88,18 @@
                         <p class="card-text text-muted">CNPJ: <%= forn.cnpj %></p>
 
                         <div class="d-grid gap-2">
-                            <a href="#" class="btn btn-warning btn-sm">✏️ Editar</a>
-                            <a href="#" class="btn btn-danger btn-sm"
-                               onclick="return confirm('Deseja excluir este fornecedor?')">
-                               ❌ Excluir
+
+                            <a href="/fornecedores/editar/<%= forn.id %>"
+                                class="btn btn-warning btn-sm">
+                                ✏️ Editar
                             </a>
+
+                            <a href="/fornecedores/excluir/<%= forn.id %>"
+                                class="btn btn-danger btn-sm"
+                                onclick="return confirm('Deseja excluir este fornecedor?')">
+                                ❌ Excluir
+                            </a>
+
                         </div>
                     </div>
                 </div>

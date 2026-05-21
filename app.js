@@ -14,10 +14,12 @@ app.use(express.urlencoded({ extended: true }));
 const categoriaRoutes = require("./routes/categoriaRoutes");
 const fornecedorRoutes = require("./routes/fornecedorRoutes");
 const clienteRoutes = require("./routes/clienteRoutes");
+const funcionarioRoutes = require("./routes/funcionarioRoutes");
 
 app.use("/categorias", categoriaRoutes);
 app.use("/fornecedores", fornecedorRoutes);
 app.use("/clientes", clienteRoutes);
+app.use("/funcionarios", funcionarioRoutes);
 
 // INDEX
 app.get("/", (req, res) => {

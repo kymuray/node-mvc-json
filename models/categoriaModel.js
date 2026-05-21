@@ -42,10 +42,17 @@ function editar(id, novaCategoria) {
     salvarDados(categorias);
 }
 
+/*function excluir(id)*/
+function excluir(id) {
+  const categorias = lerDados();
+  const novaLista = categorias.filter(c => c.id != id);
+  salvarDados(novaLista);
+}
 
 module.exports = {
   listar,
   salvar,
   buscarPorId,
-  editar
+  editar,
+  excluir
 };
